@@ -30,12 +30,31 @@ cp .env.example .env   # fill in real values; .env is gitignored
 
 All environment-specific values are read from environment variables (see `.env.example`):
 
-- `OAUTH2_ISSUER_URI`, `OAUTH2_CLIENT_ID`, `OAUTH2_CLIENT_SECRET`
-- `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
+- `OAUTH2_ISSUER_URI` — Keycloak realm issuer URL (OIDC endpoints are discovered from it)
+- `OAUTH2_CLIENT_ID`, `OAUTH2_CLIENT_SECRET` — Keycloak client credentials
 
-## Container image
+Behind an ingress or reverse proxy the app honors `X-Forwarded-*` headers, so the OAuth redirect URI is built from the external URL.
 
-Published by CI to `ghcr.io/arpann2/oauth2-oidc-demo:<tag>` (pipeline added in Phase 1 of the platform roadmap).
+## Build the container image
+
+Images are built with Spring Boot's Cloud Native Buildpacks support:
+
+```bash
+./mvnw spring-boot:build-image \
+  -Dspring-boot.build-image.imageName=ghcr.io/arpann2/oauth2-oidc-demo:local
+```
+
+The build needs a Docker-compatible daemon at `/var/run/docker.sock`.
+
+CI publishes images to `ghcr.io/arpann2/oauth2-oidc-demo:<tag>` (pipeline added in Phase 1.3 of the platform roadmap).
+
+Run the container with the same OAuth2 environment variables:
+
+```bash
+docker run --rm -p 8080:8080 \
+  -e OAUTH2_ISSUER_URI -e OAUTH2_CLIENT_ID -e OAUTH2_CLIENT_SECRET \
+  ghcr.io/arpann2/oauth2-oidc-demo:local
+```
 
 ## Related
 
