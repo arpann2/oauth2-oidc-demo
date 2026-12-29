@@ -1,5 +1,13 @@
 # oauth2-oidc-demo
 
+[![Status: in progress](https://img.shields.io/badge/status-in%20progress-yellow?style=flat-square)](https://github.com/arpann2/k8s-ephemeral-test-envs/blob/main/docs/ROADMAP.md)
+
+[![Java 21](https://img.shields.io/badge/Java-21-437291?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot 4](https://img.shields.io/badge/Spring_Boot-4-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Keycloak](https://img.shields.io/badge/Keycloak-008AAA?style=flat-square&logo=keycloak&logoColor=white)](https://www.keycloak.org/)
+[![OAuth2/OIDC](https://img.shields.io/badge/OAuth2%2FOIDC-4B5563?style=flat-square)](https://openid.net/developers/how-connect-works/)
+[![Platform: k8s-ephemeral-test-envs](https://img.shields.io/badge/platform-k8s--ephemeral--test--envs-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://github.com/arpann2/k8s-ephemeral-test-envs)
+
 Spring Boot workload demonstrating OAuth2/OIDC login via Keycloak. This app is the **workload under test** for the ephemeral test environment platform [`k8s-ephemeral-test-envs`](https://github.com/arpann2/k8s-ephemeral-test-envs): its container image is deployed into a disposable environment per pull request.
 
 ## Endpoints
