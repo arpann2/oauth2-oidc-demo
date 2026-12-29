@@ -1,5 +1,6 @@
 # oauth2-oidc-demo
 
+[![CI](https://github.com/arpann2/oauth2-oidc-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arpann2/oauth2-oidc-demo/actions/workflows/ci.yml)
 [![Status: in progress](https://img.shields.io/badge/status-in%20progress-yellow?style=flat-square)](https://github.com/arpann2/k8s-ephemeral-test-envs/blob/main/docs/ROADMAP.md)
 
 [![Java 21](https://img.shields.io/badge/Java-21-437291?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
@@ -46,7 +47,12 @@ Images are built with Spring Boot's Cloud Native Buildpacks support:
 
 The build needs a Docker-compatible daemon at `/var/run/docker.sock`.
 
-CI publishes images to `ghcr.io/arpann2/oauth2-oidc-demo:<tag>` (pipeline added in Phase 1.3 of the platform roadmap).
+CI publishes images to `ghcr.io/arpann2/oauth2-oidc-demo`:
+
+- pull requests: `pr-<number>-<sha>`
+- pushes to `main`: `<sha>`
+
+The GHCR package must be public so the cluster can pull images without credentials.
 
 Run the container with the same OAuth2 environment variables:
 
